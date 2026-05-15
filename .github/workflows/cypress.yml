@@ -1,0 +1,46 @@
+name: Cypress QA Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  cypress-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do projeto
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      # Backend
+      - name: Instalar dependências Backend
+        run: npm install
+        working-directory: Backend
+
+      - name: Subir Backend
+        run: npm run start:dev &
+        working-directory: Backend
+
+      # Frontend
+      - name: Instalar dependências Frontend
+        run: npm install
+        working-directory: Frontend
+
+      - name: Subir Frontend
+        run: npm run dev &
+        working-directory: Frontend
+
+      # Esperar frontend
+      - name: Esperar Frontend iniciar
+        run: npx wait-on http://localhost:5173
+
+      # Cypress
+      - name: Rodar Cypress
+        run: npm run cy:run
+        working-directory: Frontend

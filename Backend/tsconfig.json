@@ -1,0 +1,51 @@
+{
+  "compilerOptions": {
+    /* Module system */
+    "module": "commonjs",
+    "moduleResolution": "node",
+
+    /* Target */
+    "target": "ES2021",
+
+    /* Base path + alias (CORRIGE src/...) */
+    "baseUrl": "./",
+    "paths": {
+      "src/*": ["src/*"]
+    },
+
+    /* Output */
+    "outDir": "./dist",
+    "sourceMap": true,
+    "declaration": false,
+    "removeComments": true,
+
+    /* Decorators (OBRIGATÓRIO para NestJS) */
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+
+    /* Interop */
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+
+    /* Types */
+    "types": ["node"],
+
+    /* Strictness (equilíbrio seguro) */
+    "strict": false,
+    "strictNullChecks": true,
+    "noImplicitAny": false,
+
+    /* Performance */
+    "incremental": true,
+    "skipLibCheck": true,
+
+    /* Consistency */
+    "forceConsistentCasingInFileNames": true
+  },
+  "exclude": [
+    "node_modules",
+    "dist",
+    "test",
+    "**/*.spec.ts"
+  ]
+}
