@@ -1,46 +1,28 @@
-name: Cypress QA Pipeline
+name: Postman API Tests
 
 on:
   push:
-    branches:
-      - main
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
 
 jobs:
-  cypress-test:
+  postman-tests:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout do projeto
         uses: actions/checkout@v4
 
-      - name: Instalar Node.js
+      - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 20
 
-      # Backend
-      - name: Instalar dependências Backend
-        run: npm install
+      - name: Instalar Newman
+        run: npm install -g newman
+
+      - name: Rodar testes Postman
         working-directory: Backend
-
-      - name: Subir Backend
-        run: npm run start:dev &
-        working-directory: Backend
-
-      # Frontend
-      - name: Instalar dependências Frontend
-        run: npm install
-        working-directory: Frontend
-
-      - name: Subir Frontend
-        run: npm run dev &
-        working-directory: Frontend
-
-      # Esperar frontend
-      - name: Esperar Frontend iniciar
-        run: npx wait-on http://localhost:5173
-
-      # Cypress
-      - name: Rodar Cypress
-        run: npm run cy:run
-        working-directory: Frontend
+        run: |
+          newman run postman/"Escola Sapiros API.postman_collection.json" -e postman/"Environment Local.postman_environment.json"

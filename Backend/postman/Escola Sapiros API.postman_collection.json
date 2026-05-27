@@ -15,7 +15,7 @@
           "script": {
             "exec": [
               "pm.test(\"Login OK\", function () {\r",
-              "    pm.response.to.have.status(200);\r",
+              "pm.expect([200, 201]).to.include(pm.response.code);\r",
               "});\r",
               "\r",
               "const json = pm.response.json();\r",
@@ -41,7 +41,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"email\": \"coordenacao@sapiros.com\",\r\n  \"senha\": \"123456\"\r\n}",
+          "raw": "{\r\n  \"identificador\": \"coordenacao@sapiros.com\",\r\n  \"senha\": \"12345678\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -103,6 +103,80 @@
             }
           }
         },
+        "url": {
+          "raw": "{{base_url}}/usuarios",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "usuarios"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login Inválido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Login inválido bloqueado\", function () {\r",
+              "    pm.expect([400, 401]).to.include(pm.response.code);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"identificador\": \"coordenacao@sapiros.com\",\r\n  \"senha\": \"senhaerrada\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/auth/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Rota protegida sem token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Acesso sem token bloqueado\", function () {\r",
+              "    pm.expect([401, 403]).to.include(pm.response.code);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
         "url": {
           "raw": "{{base_url}}/usuarios",
           "host": [

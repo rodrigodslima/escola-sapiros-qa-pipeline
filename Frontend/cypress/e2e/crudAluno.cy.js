@@ -1,64 +1,110 @@
-describe('CRUD de Aluno pela Tela - E2E', () => {
-  const aluno = {
-    nome: 'Aluno Cypress UI',
-    cpf: '98134024239',
-    email: 'aluno.cypress.ui@sapiros.com',
-    sexo : "MASCULINO",
-    Celular: '81999999999',
-    dataNascimento: '2005-05-10',
-    //senha: '12345678',
-    
-  };
+describe('CRUD de Aluno via API - Cypress', () => {
+  const apiUrl = 'http://localhost:3000';
+  const timestamp = Date.now();
 
-  beforeEach(() => {
-    cy.visit('/');
+  let token;
+  let alunoId;
 
-    cy.get('[name="identificador"]').type('coordenacao@sapiros.com');
-    cy.get('[name="senha"]').type('12345678');
-    cy.get('button[type="submit"]').click();
+  before(() => {
+    cy.request({
+      method: 'POST',
+      url: `${apiUrl}/auth/login`,
+      failOnStatusCode: false,
+      body: {
+        identificador: 'coordenacao@sapiros.com',
+        senha: '12345678'
+      }
+    }).then((res) => {
+      cy.log(JSON.stringify(res.body));
 
-    cy.url().should('include', '/dashboard/coordenacao');
+      expect(res.status).to.eq(201);
+
+      token = res.body.access_token || res.body.token;
+      expect(token).to.exist;
+    });
   });
 
-  it('deve cadastrar aluno pela interface', () => {
-    cy.contains('button', /Matrícula/i).click();
+  it('deve criar aluno via API', () => {
+    cy.request({
+      method: 'POST',
+      url: `${apiUrl}/alunos`,
+      headers: {
+        Authorization: `Bearer ${token}`
+      },
+      failOnStatusCode: false,
+      body: {
+        nome: 'Aluno QA Cypress',
+        cpf: `98134${String(timestamp).slice(-6)}`,
+        email: `aluno.qa.${timestamp}@sapiros.com`,
+        senha: '12345678',
+        telefone: '81999999999',
+        celular: '81999999999',
+        sexo: 'MASCULINO',
+        dataNascimento: '2005-05-10',
 
-    cy.contains(/Matrícula online|Cadastro|Aluno/i).should('be.visible');
+        enderecoLogradouro: 'Rua QA',
+        enderecoNumero: '100',
+        enderecoCep: '50000000',
+        enderecoBairro: 'Centro',
+        enderecoCidade: 'Recife',
+        enderecoEstado: 'PE',
 
-    cy.get('[name="nome"]').type(aluno.nome);
-    cy.get('[name="cpf"]').type(aluno.cpf);
-    cy.get('[name="email"]').type(aluno.email);
-    cy.get('[name="celular"]').type(aluno.Celular);
-    cy.get('[name="data_nascimento"]').type(aluno.dataNascimento);
-    cy.get('[name="sexo"]').select("MASCULINO");
-    //cy.get('[name="senha"]').type(aluno.senha);
+        serieAno: '1º ANO',
+        escolaOrigem: 'Escola QA',
 
-    cy.get('[name="sexo"]').select('MASCULINO');
+        rgNumero: '1234567',
+        rgDataEmissao: '2018-01-01',
+        rgOrgaoEmissor: 'SDS',
 
-    cy.get('[name="logradouro"]').type('Rua QA');
-    cy.get('[name="enderecoNumero"]').type('100');
-    cy.get('[name="enderecoCep"]').type('50000000');
-    cy.get('[name="enderecoBairro"]').type('Centro');
-    cy.get('[name="enderecoCidade"]').type('Recife');
-    cy.get('[name="enderecoEstado"]').select('PE');
+        nacionalidade: 'Brasileiro',
+        naturalidade: 'Recife',
 
-    cy.get('[name="serieAno"]').select('1º ANO');
-    cy.get('[name="escolaOrigem"]').type('Escola QA');
+        responsavelNome: 'Responsável QA',
+        responsavelCpf: `12345${String(timestamp).slice(-6)}`,
+        responsavelTelefone: '81988888888',
+        responsavelEmail: `responsavel.qa.${timestamp}@sapiros.com`,
 
-    cy.get('[name="rgNumero"]').type('1234567');
-    cy.get('[name="rgDataEmissao"]').type('2018-01-01');
-    cy.get('[name="rgOrgaoEmissor"]').type('SDS');
+        role: 'aluno'
+      }
+    }).then((res) => {
+      cy.log(JSON.stringify(res.body));
 
-    cy.get('[name="nacionalidade"]').type('Brasileiro');
-    cy.get('[name="naturalidade"]').type('Recife');
+      expect(res.status).to.eq(201);
 
-    cy.get('[name="responsavelNome"]').type('Responsável QA');
-    cy.get('[name="responsavelCpf"]').type('12345678901');
-    cy.get('[name="responsavelTelefone"]').type('81988888888');
-    cy.get('[name="responsavelEmail"]').type('resp.qa@sapiros.com');
+      alunoId = res.body.id;
+      expect(alunoId).to.exist;
+    });
+  });
 
-    cy.contains('button', /Salvar|Cadastrar|Enviar/i).click();
+  it('deve alterar aluno via API', () => {
+    cy.request({
+      method: 'PATCH',
+      url: `${apiUrl}/alunos/${alunoId}`,
+      headers: {
+        Authorization: `Bearer ${token}`
+      },
+      failOnStatusCode: false,
+      body: {
+        telefone: '81977777777',
+        enderecoNumero: '200'
+      }
+    }).then((res) => {
+      cy.log(JSON.stringify(res.body));
+      expect(res.status).to.eq(200);
+    });
+  });
 
-    cy.contains(/sucesso|cadastrado|matrícula realizada/i).should('be.visible');
+  it('deve excluir aluno via API', () => {
+    cy.request({
+      method: 'DELETE',
+      url: `${apiUrl}/alunos/${alunoId}`,
+      headers: {
+        Authorization: `Bearer ${token}`
+      },
+      failOnStatusCode: false
+    }).then((res) => {
+      cy.log(JSON.stringify(res.body));
+      expect([200, 204]).to.include(res.status);
+    });
   });
 });

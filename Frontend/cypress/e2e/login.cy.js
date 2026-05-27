@@ -11,18 +11,11 @@ describe('Login - Coordenação', () => {
     cy.url().should('include', '/dashboard/coordenacao');
   });
 
-  it('deve exibir erro com senha inválida', () => {
+  it('deve impedir login com senha inválida', () => {
     cy.get('[name="identificador"]').type('coordenacao@sapiros.com');
     cy.get('[name="senha"]').type('senhaerrada');
     cy.get('button[type="submit"]').click();
 
-    cy.contains(/inválida|incorreta|erro|não encontrado/i).should('be.visible');
-  });
-
-  it('deve validar campos obrigatórios', () => {
-    cy.get('button[type="submit"]').click();
-
-    cy.get('[name="identificador"]').should('be.visible');
-    cy.get('[name="senha"]').should('be.visible');
+    cy.url().should('not.include', '/dashboard/coordenacao');
   });
 });

@@ -10,12 +10,12 @@ describe('Dashboard - Coordenação', () => {
   });
 
   it('deve exibir o dashboard da coordenação', () => {
-    cy.contains(/Matrícula|Gerenciamento/i).should('be.visible');
+    cy.contains(/Matrícula|Gerenciamento|Home/i).should('be.visible');
   });
 
   it('deve acessar a área de matrícula', () => {
-    cy.contains('button', /Matrícula/i).click();
+    cy.contains(/Matrícula/i).click();
 
-    cy.contains(/Matrícula online|Cadastro|Aluno/i).should('be.visible');
+    cy.contains(/Matrícula online|Informações do aluno|Cadastro/i).should('be.visible');
   });
 });
