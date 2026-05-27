@@ -3,12 +3,24 @@ name: Postman API Tests
 on:
   push:
     branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
 
 jobs:
   postman-tests:
     runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: escola_sapiros
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
 
     steps:
       - name: Checkout do projeto
@@ -19,10 +31,34 @@ jobs:
         with:
           node-version: 20
 
-      - name: Instalar Newman
-        run: npm install -g newman
+      - name: Instalar dependências do Backend
+        working-directory: Backend
+        run: npm install
 
-      - name: Rodar testes Postman
+      - name: Build do Backend
+        working-directory: Backend
+        run: npm run build
+
+      - name: Instalar Newman e Wait-on
+        run: npm install -g newman wait-on
+
+      - name: Iniciar API
+        working-directory: Backend
+        env:
+          MYSQL_DB_HOST: 127.0.0.1
+          MYSQL_DB_PORT: 3306
+          MYSQL_DB_USER: root
+          MYSQL_DB_PASSWORD: root
+          MYSQL_DB_NAME: escola_sapiros
+          JWT_SECRET: segredo_teste_pipeline
+          JWT_EXPIRES_IN: 1d
+        run: |
+          npm run start:prod &
+
+      - name: Aguardar API subir
+        run: wait-on http://localhost:3000 --timeout 60000
+
+      - name: Rodar testes Postman/Newman
         working-directory: Backend
         run: |
-          newman run postman/"Escola Sapiros API.postman_collection.json" -e postman/"Environment Local.postman_environment.json"
+          newman run postman/"Escola Sapiros API.postman_collection.json" -e postman/"Environment Local.postman_environment.json"git 
