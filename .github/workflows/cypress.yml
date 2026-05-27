@@ -61,4 +61,4 @@ jobs:
       - name: Rodar testes Postman/Newman
         working-directory: Backend
         run: |
-          newman run postman/"Escola Sapiros API.postman_collection.json" -e postman/"Environment Local.postman_environment.json"git 
+          newman run postman/"Escola Sapiros API.postman_collection.json" -e postman/"Environment Local.postman_environment.json"
