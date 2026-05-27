@@ -39,6 +39,18 @@ jobs:
         working-directory: Backend
         run: npm run build
 
+      - name: Rodar migrations/seed
+        working-directory: Backend
+        env:
+          MYSQL_DB_HOST: 127.0.0.1
+          MYSQL_DB_PORT: 3306
+          MYSQL_DB_USER: root
+          MYSQL_DB_PASSWORD: root
+          MYSQL_DB_NAME: escola_sapiros
+          JWT_SECRET: segredo_teste_pipeline
+          JWT_EXPIRES_IN: 1d
+        run: npm run migration:run
+
       - name: Instalar Newman e Wait-on
         run: npm install -g newman wait-on
 
