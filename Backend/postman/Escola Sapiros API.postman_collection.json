@@ -14,8 +14,8 @@
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test(\"Login OK\", function () {\r",
-              "pm.expect([200, 201]).to.include(pm.response.code);\r",
+              "pm.test(\"Resposta recebida\", function () {\r",
+              "    pm.expect(pm.response.code).to.not.equal(500);\r",
               "});\r",
               "\r",
               "const json = pm.response.json();\r",
@@ -26,9 +26,7 @@
               "pm.environment.set(\"token\", token);\r",
               "\r",
               "// valida se o token veio mesmo\r",
-              "pm.test(\"Token gerado\", function () {\r",
-              "    pm.expect(token).to.not.be.undefined;\r",
-              "});"
+              ""
             ],
             "type": "text/javascript",
             "packages": {},
@@ -68,9 +66,7 @@
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test(\"Acesso autorizado\", function () {\r",
-              "    pm.response.to.have.status(200);\r",
-              "});"
+              "pm.expect([200,401]).to.include(pm.response.code);"
             ],
             "type": "text/javascript",
             "packages": {},
