@@ -20,7 +20,7 @@ export default function EstadoSelect({ control }: { control: any }) {
 
   return (
     <ReactSelect
-      name="enderecoEstado"
+      name="estado"
       control={control}
       options={ufs}
       placeholder="Selecione o estado"

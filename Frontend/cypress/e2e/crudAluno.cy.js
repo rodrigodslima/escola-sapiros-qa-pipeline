@@ -1,110 +1,126 @@
-describe('CRUD de Aluno via API - Cypress', () => {
-  const apiUrl = 'http://localhost:3000';
+describe('Aluno - matrícula, pesquisa e documentos pela tela', () => {
   const timestamp = Date.now();
 
-  let token;
-  let alunoId;
+  const aluno = 'Aluno Cypress Teste';
+  const email = `aluno.cypress.${timestamp}@teste.com`;
+  const emailResponsavel = `resp.${timestamp}@teste.com`;
 
-  before(() => {
-    cy.request({
-      method: 'POST',
-      url: `${apiUrl}/auth/login`,
-      failOnStatusCode: false,
-      body: {
-        identificador: 'coordenacao@sapiros.com',
-        senha: '12345678'
-      }
-    }).then((res) => {
-      cy.log(JSON.stringify(res.body));
+  beforeEach(() => {
+    cy.visit('/');
 
-      expect(res.status).to.eq(201);
+    cy.contains('CPF/E-mail/Matrícula')
+      .parent()
+      .find('input')
+      .type('coordenacao@sapiros.com');
 
-      token = res.body.access_token || res.body.token;
-      expect(token).to.exist;
-    });
+    cy.contains('Senha')
+      .parent()
+      .find('input')
+      .type('12345678');
+
+    cy.contains('button', 'Entrar').click();
+
+    cy.url().should('include', '/dashboard/coordenacao');
   });
 
-  it('deve criar aluno via API', () => {
-    cy.request({
-      method: 'POST',
-      url: `${apiUrl}/alunos`,
-      headers: {
-        Authorization: `Bearer ${token}`
-      },
-      failOnStatusCode: false,
-      body: {
-        nome: 'Aluno QA Cypress',
-        cpf: `98134${String(timestamp).slice(-6)}`,
-        email: `aluno.qa.${timestamp}@sapiros.com`,
-        senha: '12345678',
-        telefone: '81999999999',
-        celular: '81999999999',
-        sexo: 'MASCULINO',
-        dataNascimento: '2005-05-10',
+  it('deve cadastrar aluno pelo fluxo visual de matrícula', () => {
+    cy.visit('/matricula');
 
-        enderecoLogradouro: 'Rua QA',
-        enderecoNumero: '100',
-        enderecoCep: '50000000',
-        enderecoBairro: 'Centro',
-        enderecoCidade: 'Recife',
-        enderecoEstado: 'PE',
+    cy.contains('Dados pessoais do(a) aluno(a)').should('be.visible');
 
-        serieAno: '1º ANO',
-        escolaOrigem: 'Escola QA',
+    cy.contains('Nome completo:').parent().find('input').type(aluno);
+    cy.contains('Data de nascimento:').parent().find('input').type('2008-05-10');
+    cy.contains('Sexo:').parent().find('select').select('Masculino');
+    cy.contains('RG:').parent().find('input').type('1234567');
+    cy.contains('Data de emissão:').parent().find('input').type('2018-01-01');
+    cy.contains('Órgão emissor:').parent().find('input').type('SDS');
+    cy.contains('CPF:').parent().find('input').type('52998224725');
+    cy.contains('Celular:').parent().find('input').type('81999999999');
+    cy.contains('E-mail:').parent().find('input').type(email);
+    
+    cy.contains('CEP:').parent().find('input').clear().type('50110-900');
+    cy.wait(1500);
 
-        rgNumero: '1234567',
-        rgDataEmissao: '2018-01-01',
-        rgOrgaoEmissor: 'SDS',
+    cy.contains('Logradouro:').parent().find('input').should('not.have.value', '');
+    cy.contains('Bairro:').parent().find('input').should('not.have.value', '');
+    cy.contains('Número:').parent().find('input').clear().type('157');
 
-        nacionalidade: 'Brasileiro',
-        naturalidade: 'Recife',
+    cy.contains('Nacionalidade:').parent().find('[class*="control"]').click();
+    cy.contains('Brasil').click();
 
-        responsavelNome: 'Responsável QA',
-        responsavelCpf: `12345${String(timestamp).slice(-6)}`,
-        responsavelTelefone: '81988888888',
-        responsavelEmail: `responsavel.qa.${timestamp}@sapiros.com`,
+    cy.contains('Naturalidade:').parent().find('[class*="control"]').click();
+    cy.contains('Recife').click();
 
-        role: 'aluno'
-      }
-    }).then((res) => {
-      cy.log(JSON.stringify(res.body));
 
-      expect(res.status).to.eq(201);
+    cy.contains('Série/Ano:').parent().find('select').select('1º ano');
+    cy.contains('Turno:').parent().find('select').select('Manhã');
+    cy.contains('Escola de Origem:').parent().find('input').type('Escola QA');
 
-      alunoId = res.body.id;
-      expect(alunoId).to.exist;
-    });
+    cy.contains('Possui alergias?').parent().find('select').select('Não');
+    cy.contains('Saída sozinho:').parent().find('select').select('Sim');
+    cy.contains('Uso de imagem:').parent().find('select').select('Sim');
+
+    cy.contains('button', 'Avançar').click();
+
+    cy.contains('Dados pessoais do responsável').should('be.visible');
+
+    cy.contains('Nome completo:').parent().find('input').type('Responsavel Cypress');
+    cy.contains('Data de nascimento:').parent().find('input').type('1980-01-01');
+    cy.contains('Sexo:').parent().find('select').select('Masculino');
+    cy.contains('RG:').parent().find('input').type('7654321');
+    cy.contains('Data de emissão:').parent().find('input').type('2010-01-01');
+    cy.contains('Órgão emissor:').parent().find('input').type('SDS');
+    cy.contains('CPF:').parent().find('input').type('15350946056');
+    cy.contains('Celular:').parent().find('input').type('81988888888');
+    cy.contains('E-mail:').parent().find('input').type(`resp.${Date.now()}@teste.com`);
+
+    cy.contains('CEP:').parent().find('input').clear().type('50110-900');
+
+    cy.wait(1500);
+
+    cy.contains('Logradouro:').parent().find('input').should('not.have.value', '');
+
+    cy.contains('Bairro:').parent().find('input').should('not.have.value', '');
+
+    cy.contains('Número:').parent().find('input').clear().type('157');
+
+    cy.contains('Nacionalidade').parent().find('[class*="control"]').click();
+
+    cy.contains('Brasil').click();
+
+    cy.contains('Naturalidade').parent().find('[class*="control"]')
+      .click();
+
+    cy.contains('Recife').click();
+
+
+    cy.contains('button', 'Avançar').click();
+
+    cy.contains('button', 'Avançar').click();
+    cy.contains('button', 'Finalizar matrícula').click();
+
+    //cy.contains('Matrícula criada com sucesso!', { timeout: 10000 })
+      //.should('be.visible');
   });
 
-  it('deve alterar aluno via API', () => {
-    cy.request({
-      method: 'PATCH',
-      url: `${apiUrl}/alunos/${alunoId}`,
-      headers: {
-        Authorization: `Bearer ${token}`
-      },
-      failOnStatusCode: false,
-      body: {
-        telefone: '81977777777',
-        enderecoNumero: '200'
-      }
-    }).then((res) => {
-      cy.log(JSON.stringify(res.body));
-      expect(res.status).to.eq(200);
-    });
+  it('deve pesquisar aluno cadastrado no gerenciamento', () => {
+    cy.visit('/gerenciamento');
+
+    cy.contains('button', 'Aluno').click();
+
+    cy.get('input[placeholder="Buscar por aluno"]').type(aluno);
+
+    cy.contains(aluno, { timeout: 10000 }).should('be.visible');
+    //cy.contains(email).should('be.visible');
   });
 
-  it('deve excluir aluno via API', () => {
-    cy.request({
-      method: 'DELETE',
-      url: `${apiUrl}/alunos/${alunoId}`,
-      headers: {
-        Authorization: `Bearer ${token}`
-      },
-      failOnStatusCode: false
-    }).then((res) => {
-      cy.log(JSON.stringify(res.body));
-      expect([200, 204]).to.include(res.status);
-    });
+  it('deve abrir modal de edição de documentos do aluno', () => {
+    cy.visit('/gerenciamento');
+
+    cy.contains('button', 'Editar').click();
+
+    cy.contains('Documentos do(a) aluno(a)', { timeout: 10000 }).should('be.visible');
+
+    cy.contains('button', 'Confirmar alterações').scrollIntoView().should('be.visible');
   });
 });

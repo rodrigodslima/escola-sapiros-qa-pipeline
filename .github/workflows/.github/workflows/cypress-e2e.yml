@@ -1,0 +1,88 @@
+name: Cypress E2E
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  cypress-e2e:
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: escola_sapiros
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar dependências do Backend
+        working-directory: Backend
+        run: npm install
+
+      - name: Build Backend
+        working-directory: Backend
+        run: npm run build
+
+      - name: Seed usuário de coordenação
+        working-directory: Backend
+        env:
+          MYSQL_DB_HOST: 127.0.0.1
+          MYSQL_DB_PORT: 3306
+          MYSQL_DB_USER: root
+          MYSQL_DB_PASSWORD: root
+          MYSQL_DB_NAME: escola_sapiros
+          JWT_SECRET: segredo_teste_pipeline
+          JWT_EXPIRES_IN: 1d
+        run: npm run seed:test
+
+      - name: Iniciar API
+        working-directory: Backend
+        env:
+          MYSQL_DB_HOST: 127.0.0.1
+          MYSQL_DB_PORT: 3306
+          MYSQL_DB_USER: root
+          MYSQL_DB_PASSWORD: root
+          MYSQL_DB_NAME: escola_sapiros
+          JWT_SECRET: segredo_teste_pipeline
+          JWT_EXPIRES_IN: 1d
+        run: npm run start:prod &
+
+      - name: Instalar dependências do Frontend
+        working-directory: Frontend
+        run: npm install
+
+      - name: Build Frontend
+        working-directory: Frontend
+        run: npm run build
+
+      - name: Instalar wait-on
+        run: npm install -g wait-on
+
+      - name: Iniciar Frontend
+        working-directory: Frontend
+        run: npm run dev -- --host 0.0.0.0 &
+
+      - name: Aguardar API e Frontend
+        run: |
+          wait-on http://localhost:3000 --timeout 60000
+          wait-on http://localhost:5173 --timeout 60000
+
+      - name: Rodar Cypress
+        working-directory: Frontend
+        run: npm run cy:run

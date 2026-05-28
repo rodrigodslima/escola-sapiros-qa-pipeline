@@ -4,7 +4,7 @@ import SelectField from "./ReactSelect";
 
 export default function CidadeSelect() {
   const { control, watch } = useFormContext();
-  const estadoSelecionado = watch("enderecoEstado");
+  const estadoSelecionado = watch("estado");
   const [cidades, setCidades] = useState<{ value: string; label: string }[]>(
     []
   );

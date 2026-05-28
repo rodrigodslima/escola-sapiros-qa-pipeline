@@ -14,8 +14,12 @@ describe('Dashboard - Coordenação', () => {
   });
 
   it('deve acessar a área de matrícula', () => {
-    cy.contains(/Matrícula/i).click();
+  cy.visit('/matricula');
 
-    cy.contains(/Matrícula online|Informações do aluno|Cadastro/i).should('be.visible');
+  cy.url().should('include', '/matricula');
+
+  cy.contains('Matrícula online').should('be.visible');
+  cy.contains('Dados pessoais do(a) aluno(a)').should('be.visible');
+
   });
 });
