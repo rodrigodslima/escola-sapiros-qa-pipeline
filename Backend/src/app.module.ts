@@ -32,7 +32,7 @@ import { TurmaModule } from './turma/turma.module';
         password: process.env.MYSQL_DB_PASSWORD,
         database: process.env.MYSQL_DB_NAME,
         autoLoadEntities: true,        // Carrega todas as entidades automaticamente
-        synchronize: false,            // Nunca use synchronize com migrations
+        synchronize: true,            // Nunca use synchronize com migrations
         migrationsRun: false,           // Executa todas as migrations pendentes
         migrations: ['dist/database/migrations/*.js'],
         cli: {
