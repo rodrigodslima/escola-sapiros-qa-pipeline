@@ -15,7 +15,6 @@ import { AvisosModule } from './avisos/avisos.module';
 import { MailModule } from './mail/mail.module';
 import { TurmaModule } from './turma/turma.module';
 
-
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -31,16 +30,18 @@ import { TurmaModule } from './turma/turma.module';
         username: process.env.MYSQL_DB_USER,
         password: process.env.MYSQL_DB_PASSWORD,
         database: process.env.MYSQL_DB_NAME,
-        autoLoadEntities: true,        // Carrega todas as entidades automaticamente
-        synchronize: true,            // Nunca use synchronize com migrations
-        migrationsRun: false,           // Executa todas as migrations pendentes
+
+        autoLoadEntities: true,
+
+        // Local: false | GitHub Actions com NODE_ENV=test: true
+        synchronize: process.env.NODE_ENV === 'test',
+
+        migrationsRun: false,
         migrations: ['dist/database/migrations/*.js'],
-        cli: {
-          migrationsDir: 'src/database/migrations',
-        },
-         retryAttempts: 10,
-         retryDelay: 3000,
-        }),
+
+        retryAttempts: 10,
+        retryDelay: 3000,
+      }),
     }),
 
     UsuarioModule,
@@ -54,9 +55,6 @@ import { TurmaModule } from './turma/turma.module';
     AvisosModule,
     MailModule,
     TurmaModule,
-   
-
-    
   ],
   controllers: [AppController],
   providers: [AppService],
