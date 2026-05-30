@@ -30,15 +30,10 @@ import { TurmaModule } from './turma/turma.module';
         username: process.env.MYSQL_DB_USER,
         password: process.env.MYSQL_DB_PASSWORD,
         database: process.env.MYSQL_DB_NAME,
-
         autoLoadEntities: true,
-
-        // Local: false | GitHub Actions com NODE_ENV=test: true
-        synchronize: process.env.NODE_ENV === 'test',
-
+        synchronize: false,
         migrationsRun: false,
         migrations: ['dist/database/migrations/*.js'],
-
         retryAttempts: 10,
         retryDelay: 3000,
       }),

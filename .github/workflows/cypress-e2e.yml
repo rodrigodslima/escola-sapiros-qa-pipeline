@@ -39,6 +39,18 @@ jobs:
         working-directory: Backend
         run: npm run build
 
+      - name: Rodar migrations
+        working-directory: Backend
+        env:
+          MYSQL_DB_HOST: 127.0.0.1
+          MYSQL_DB_PORT: 3306
+          MYSQL_DB_USER: root
+          MYSQL_DB_PASSWORD: root
+          MYSQL_DB_NAME: escola_sapiros
+          JWT_SECRET: segredo_teste_pipeline
+          JWT_EXPIRES_IN: 1d
+        run: npm run migration:run
+
       - name: Instalar wait-on
         run: npm install -g wait-on
 
@@ -86,4 +98,6 @@ jobs:
 
       - name: Rodar Cypress
         working-directory: Frontend
+        env:
+          CYPRESS_BASE_URL: http://localhost:5173
         run: npm run cy:run
