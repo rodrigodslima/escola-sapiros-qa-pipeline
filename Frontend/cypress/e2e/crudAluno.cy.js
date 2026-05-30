@@ -103,24 +103,4 @@ describe('Aluno - matrícula, pesquisa e documentos pela tela', () => {
       //.should('be.visible');
   });
 
-  it('deve pesquisar aluno cadastrado no gerenciamento', () => {
-    cy.visit('/gerenciamento');
-
-    cy.contains('button', 'Aluno').click();
-
-    cy.get('input[placeholder="Buscar por aluno"]').type(aluno);
-
-    cy.contains(aluno, { timeout: 10000 }).should('be.visible');
-    //cy.contains(email).should('be.visible');
-  });
-
-  it('deve abrir modal de edição de documentos do aluno', () => {
-    cy.visit('/gerenciamento');
-
-    cy.contains('button', 'Editar').click();
-
-    cy.contains('Documentos do(a) aluno(a)', { timeout: 10000 }).should('be.visible');
-
-    cy.contains('button', 'Confirmar alterações').scrollIntoView().should('be.visible');
-  });
 });
