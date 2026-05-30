@@ -39,17 +39,8 @@ jobs:
         working-directory: Backend
         run: npm run build
 
-      - name: Seed usuário de coordenação
-        working-directory: Backend
-        env:
-          MYSQL_DB_HOST: 127.0.0.1
-          MYSQL_DB_PORT: 3306
-          MYSQL_DB_USER: root
-          MYSQL_DB_PASSWORD: root
-          MYSQL_DB_NAME: escola_sapiros
-          JWT_SECRET: segredo_teste_pipeline
-          JWT_EXPIRES_IN: 1d
-        run: npm run seed:test
+      - name: Instalar wait-on
+        run: npm install -g wait-on
 
       - name: Iniciar API
         working-directory: Backend
@@ -63,6 +54,21 @@ jobs:
           JWT_EXPIRES_IN: 1d
         run: npm run start:prod &
 
+      - name: Aguardar API
+        run: wait-on http://localhost:3000 --timeout 60000
+
+      - name: Seed usuário de coordenação
+        working-directory: Backend
+        env:
+          MYSQL_DB_HOST: 127.0.0.1
+          MYSQL_DB_PORT: 3306
+          MYSQL_DB_USER: root
+          MYSQL_DB_PASSWORD: root
+          MYSQL_DB_NAME: escola_sapiros
+          JWT_SECRET: segredo_teste_pipeline
+          JWT_EXPIRES_IN: 1d
+        run: npm run seed:test
+
       - name: Instalar dependências do Frontend
         working-directory: Frontend
         run: npm install
@@ -71,17 +77,12 @@ jobs:
         working-directory: Frontend
         run: npm run build
 
-      - name: Instalar wait-on
-        run: npm install -g wait-on
-
       - name: Iniciar Frontend
         working-directory: Frontend
         run: npm run dev -- --host 0.0.0.0 &
 
-      - name: Aguardar API e Frontend
-        run: |
-          wait-on http://localhost:3000 --timeout 60000
-          wait-on http://localhost:5173 --timeout 60000
+      - name: Aguardar Frontend
+        run: wait-on http://localhost:5173 --timeout 60000
 
       - name: Rodar Cypress
         working-directory: Frontend
