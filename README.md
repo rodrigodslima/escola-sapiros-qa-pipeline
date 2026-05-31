@@ -1,28 +1,14 @@
-# 🎓 Escola Sapiros QA Portfolio
+# 🎓 Escola Sapiros - QA Automation Portfolio
 
-Projeto desenvolvido com foco em práticas de Qualidade de Software (QA), automação de testes, integração contínua e validação de fluxos reais de negócio.
+Projeto de automação de testes desenvolvido para demonstrar conhecimentos em **Qualidade de Software (QA)**, **Testes E2E**, **Testes de API** e **CI/CD**.
 
----
-
-## 📌 Objetivo
-
-Demonstrar conhecimentos em:
-
-* Testes End-to-End (E2E)
-* Automação de testes com Cypress
-* Testes de API
-* Integração Contínua (CI)
-* GitHub Actions
-* Backend NestJS
-* Frontend React
-* Banco de dados MySQL
-* Fluxos reais de sistema escolar
+O projeto simula um sistema escolar completo com autenticação, gerenciamento de alunos e fluxos de matrícula, utilizando uma arquitetura Full Stack.
 
 ---
 
-## 🚀 Tecnologias Utilizadas
+# 🚀 Tecnologias Utilizadas
 
-### Backend
+## Backend
 
 * NestJS
 * TypeScript
@@ -30,99 +16,119 @@ Demonstrar conhecimentos em:
 * MySQL
 * JWT Authentication
 
-### Frontend
+## Frontend
 
 * React
 * Vite
 * React Router
 
-### Testes
+## Qualidade de Software
 
 * Cypress
-* Newman / Postman
+* Postman
+* Newman
 
-### DevOps
+## DevOps
 
 * GitHub Actions
-* Pipeline CI/CD
+* CI/CD Pipeline
 
 ---
 
-## 📂 Estrutura do Projeto
+# 🧪 Estratégia de Testes
 
-```txt
-Backend/
- ├── src/
- ├── database/
- ├── scripts/
- └── postman/
+## API Testing
 
-Frontend/
- ├── src/
- ├── cypress/
- │    └── e2e/
- └── public/
-```
+Validação das principais rotas da aplicação utilizando:
+
+* Postman
+* Newman
+* GitHub Actions
+
+Fluxos testados:
+
+* Login
+* Autenticação JWT
+* Rotas protegidas
+* Validação de acesso não autorizado
 
 ---
 
-## ✅ Funcionalidades Testadas
+## End-to-End Testing (E2E)
+
+Automação de fluxos reais utilizando Cypress.
 
 ### Login
 
 * Login válido
 * Login inválido
-* Validação de autenticação
 
 ### Dashboard
 
-* Acesso ao dashboard da coordenação
-* Navegação para área de matrícula
+* Acesso ao painel da coordenação
+* Navegação entre módulos
 
 ### Matrícula de Aluno
 
 Fluxo completo de cadastro:
 
-* Acesso à matrícula
+* Acesso à tela de matrícula
 * Preenchimento dos dados do aluno
-* Validação de campos obrigatórios
-* Preenchimento automático de endereço via CEP
-* Finalização da matrícula
+* Consulta de CEP
+* Preenchimento automático de endereço
+* Finalização do cadastro
 
 ---
 
-## 🔄 Pipeline CI/CD
+# 🔄 Pipeline CI/CD
 
-O projeto possui pipeline automatizada utilizando GitHub Actions.
+A aplicação possui pipeline automatizada utilizando GitHub Actions.
 
 Etapas executadas:
 
-1. Inicialização do MySQL
-2. Build do Backend
-3. Execução das Migrations
-4. Criação automática do usuário de teste
-5. Inicialização da API
-6. Build do Frontend
-7. Execução dos testes Cypress
-8. Validação do fluxo completo
+* Build do Backend
+* Execução de Migrations
+* Criação automática de usuário de testes (Seed)
+* Inicialização da API
+* Build do Frontend
+* Execução dos testes Cypress
+* Validação automática do fluxo completo
+
+## Evidência da Pipeline
+
+> Adicione aqui o print do pipeline verde.
+
+![Pipeline Cypress](docs/Pipeline-cypress.png)
 
 ---
 
-## 👨‍💻 Usuário de Teste
+# 📁 Estrutura do Projeto
 
 ```txt
-Email:
-coordenacao@sapiros.com
-
-Senha:
-12345678
+.
+├── Backend
+│   ├── src
+│   ├── database
+│   ├── scripts
+│   └── postman
+│
+├── Frontend
+│   ├── src
+│   ├── public
+│   └── cypress
+│       └── e2e
+│
+├── docs
+│
+└── .github
+    └── workflows
 ```
 
 ---
 
-## ▶️ Executando Localmente
+# ▶️ Executando Localmente
 
-### Backend
+## Backend
 
 ```bash
 cd Backend
@@ -130,7 +136,7 @@ npm install
 npm run start:dev
 ```
 
-### Frontend
+## Frontend
 
 ```bash
 cd Frontend
@@ -140,15 +146,15 @@ npm run dev
 
 ---
 
-## 🧪 Executando os Testes
+# ▶️ Executando os Testes
 
-Abrir Cypress:
+## Cypress
 
 ```bash
 npm run cy:open
 ```
 
-Executar em modo headless:
+ou
 
 ```bash
 npm run cy:run
@@ -156,32 +162,37 @@ npm run cy:run
 
 ---
 
-## 🎯 Destaques do Projeto
+## Postman / Newman
 
-* Automação E2E com Cypress
-* Fluxo real de negócio
-* Integração Frontend + Backend
-* Banco MySQL em pipeline
-* Seed automatizado para ambiente de testes
-* Execução automática no GitHub Actions
-* Projeto voltado para portfólio QA
+```bash
+newman run postman/"Escola Sapiros API.postman_collection.json"
+```
 
 ---
 
-## 📚 Aprendizados Aplicados
+# 🎯 Competências Demonstradas
 
-* Automação de testes
-* Estratégias E2E
-* Integração Contínua
-* CI/CD
+* Testes End-to-End (E2E)
 * Testes de API
-* Git Flow
-* Qualidade de Software
+* Automação com Cypress
+* Postman e Newman
+* GitHub Actions
+* Integração Contínua (CI)
+* CI/CD
+* Banco de Dados MySQL
+* Migrations
+* Seed automatizado
+* Versionamento Git
+* Arquitetura Full Stack
 
 ---
 
-## 📎 Autor
+# 👨‍💻 Autor
 
-Rodrigo Daniel
+**Rodrigo Daniel**
 
-QA | Testes de Software | Automação | Cypress | Postman | GitHub Actions | Java
+QA | Automação de Testes | Cypress | Postman | GitHub Actions | Java | Engenharia de Software
+
+LinkedIn: *(https://www.linkedin.com/in/rodrigo-daniel-lima/)*
+
+
