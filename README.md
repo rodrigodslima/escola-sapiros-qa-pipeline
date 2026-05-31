@@ -96,8 +96,6 @@ Etapas executadas:
 
 ## Evidência da Pipeline
 
-> Adicione aqui o print do pipeline verde.
-
 ![Pipeline Cypress](docs/Pipeline-cypress.png)
 
 ---
