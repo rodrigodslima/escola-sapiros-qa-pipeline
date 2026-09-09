@@ -1,4 +1,4 @@
-# 🎓 Escola Sapiros - QA Automation Portfolio
+# 🎓Management-System - QA Automation Portfolio
 
 Projeto de automação de testes desenvolvido para demonstrar conhecimentos em **Qualidade de Software (QA)**, **Testes E2E**, **Testes de API** e **CI/CD**.
 
@@ -163,7 +163,7 @@ npm run cy:run
 ## Postman / Newman
 
 ```bash
-newman run postman/"Escola Sapiros API.postman_collection.json"
+newman run postman/"Management System API.postman_collection.json"
 ```
 
 ---
